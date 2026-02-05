@@ -342,14 +342,13 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 
 <div id="overview" class="section level1">
 <h1>Overview</h1>
-<p>This vignette demonstrates the empirical likelihood (EL) estimator
-for Not Missing at Random (NMAR) data in the NMAR package. The primary
+<p>This vignette demonstrates the empirical likelihood estimator for Not
+Missing at Random data in the <code>NMAR</code> package. The primary
 estimand is the full-data mean of the outcome <span class="math inline">\(Y\)</span> under the QLS NMAR model. The method
 implements the estimator of Qin, Leung, and Shao (2002), using empirical
 likelihood weights that satisfy estimating equations for the response
-mechanism and (optionally) auxiliary moment constraints. For full
-derivations, the analytic Jacobian, and variance discussion (bootstrap),
-see the companion article “Empirical Likelihood Theory for NMAR”.</p>
+mechanism and auxiliary moment constraints. For full derivations, see
+the companion article “Empirical Likelihood Theory for NMAR”.</p>
 <p>Key features:</p>
 <ul>
 <li>Supports <code>data.frame</code> (IID) and
@@ -357,7 +356,7 @@ see the companion article “Empirical Likelihood Theory for NMAR”.</p>
 API.</li>
 <li>Variance via bootstrap (IID resampling or survey replicate
 weights).</li>
-<li>Optional standardization of predictors; weight trimming for
+<li>Optional standardization of predictors. Weight trimming for
 robustness.</li>
 <li>Rich S3 surface: <code>summary()</code>, <code>confint()</code>,
 <code>tidy()</code>, <code>glance()</code>, <code>weights()</code>,
@@ -377,12 +376,12 @@ auxiliary constraints (not the response model).</li>
 <li>Variables on the second RHS (right of <code>|</code>) enter only the
 response model (not the auxiliary constraints).</li>
 <li>Variables on the outcome RHS (e.g., <code>X1 + X2</code>) are
-auxiliaries; supply their known population means via
+auxiliaries. Supply their known population means via
 <code>auxiliary_means = c(X1 = ..., X2 = ...)</code>.
 <ul>
 <li>Alternatively, set <code>auxiliary_means = NULL</code> to estimate
-auxiliary means from the full input (unweighted for IID data;
-design-weighted for surveys), corresponding to the QLS case that uses
+auxiliary means from the full input (unweighted for IID data.
+Design-weighted for surveys), corresponding to the QLS case that uses
 <span class="math inline">\(\bar X\)</span> when <span class="math inline">\(X\)</span> is observed for all sampled units.</li>
 </ul></li>
 <li>Predictors to the right of <code>|</code> enter only the response
@@ -401,8 +400,8 @@ sides, for example: <code>Y_miss ~ X | X</code>.</li>
 </ul>
 </div>
 </div>
-<div id="data-frame-example-iid" class="section level1">
-<h1>Data-frame example (IID)</h1>
+<div id="data-frame-example" class="section level1">
+<h1>Data-frame example</h1>
 <p>We simulate an NMAR mechanism where the response probability depends
 on the unobserved outcome.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
@@ -420,7 +419,7 @@ on the unobserved outcome.</p>
 <span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">Y_miss =</span> Y, <span class="at">X =</span> X)</span>
 <span id="cb1-14"><a href="#cb1-14" tabindex="-1"></a>dat<span class="sc">$</span>Y_miss[<span class="sc">!</span>R] <span class="ot">&lt;-</span> <span class="cn">NA_real_</span></span></code></pre></div>
 <div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>engine <span class="ot">&lt;-</span> <span class="fu">el_engine</span>(<span class="at">auxiliary_means =</span> <span class="fu">c</span>(<span class="at">X =</span> <span class="dv">0</span>), <span class="at">variance_method =</span> <span class="st">&quot;none&quot;</span>, <span class="at">standardize =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="co"># Fit EL estimator (no variance for speed in vignette)</span></span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="co"># Fit EL estimator</span></span>
 <span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">nmar</span>(</span>
 <span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>  <span class="at">formula =</span> Y_miss <span class="sc">~</span> X,</span>
 <span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>  <span class="at">data =</span> dat,</span>
@@ -441,9 +440,8 @@ on the unobserved outcome.</p>
 <span id="cb2-20"><a href="#cb2-20" tabindex="-1"></a><span class="co">#&gt; Missingness-model coefficients:</span></span>
 <span id="cb2-21"><a href="#cb2-21" tabindex="-1"></a><span class="co">#&gt;              Estimate</span></span>
 <span id="cb2-22"><a href="#cb2-22" tabindex="-1"></a><span class="co">#&gt; (Intercept) -1.570694</span></span>
-<span id="cb2-23"><a href="#cb2-23" tabindex="-1"></a><span class="co">#&gt; Y_miss       0.366754</span></span>
-<span id="cb2-24"><a href="#cb2-24" tabindex="-1"></a><span class="co"># For confidence intervals, use bootstrap variance (see example below).</span></span></code></pre></div>
-<p>Probit family (optional):</p>
+<span id="cb2-23"><a href="#cb2-23" tabindex="-1"></a><span class="co">#&gt; Y_miss       0.366754</span></span></code></pre></div>
+<p>Probit family:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>engine <span class="ot">&lt;-</span> <span class="fu">el_engine</span>(<span class="at">auxiliary_means =</span> <span class="fu">c</span>(<span class="at">X =</span> <span class="dv">0</span>), <span class="at">family =</span> <span class="st">&quot;probit&quot;</span>, <span class="at">variance_method =</span> <span class="st">&quot;none&quot;</span>, <span class="at">standardize =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a></span>
 <span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>fit_probit <span class="ot">&lt;-</span> <span class="fu">nmar</span>(</span>
@@ -484,7 +482,7 @@ on the unobserved outcome.</p>
 <span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a><span class="co">#&gt;   min_denominator fraction_small_denominators nobs nobs_resp is_survey</span></span>
 <span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a><span class="co">#&gt; 1       0.4613402                           0  500       150     FALSE</span></span></code></pre></div>
 <p>Outputs and diagnostics at a glance (probability-scale weights sum to
-1; population-scale weights sum to the analysis total <span class="math inline">\(N_\text{pop}\)</span>):</p>
+1. Population-scale weights sum to the analysis total <span class="math inline">\(N_\text{pop}\)</span>):</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">weights</span>(fit), <span class="dv">10</span>)</span>
 <span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="co">#&gt;  [1] 0.008384402 0.008937803 0.004381958 0.014450653 0.006959120 0.007160884</span></span>
 <span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="co">#&gt;  [7] 0.005995129 0.006358571 0.007390444 0.007842733</span></span>
@@ -515,9 +513,10 @@ on the unobserved outcome.</p>
 <span id="cb5-28"><a href="#cb5-28" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb5-29"><a href="#cb5-29" tabindex="-1"></a><span class="co">#&gt; $fraction_small_denominators</span></span>
 <span id="cb5-30"><a href="#cb5-30" tabindex="-1"></a><span class="co">#&gt; [1] 0</span></span></code></pre></div>
-<p>Bootstrap variance (keep reps small for speed). This example requires
-the optional future.apply package; the chunk is skipped if it is not
-installed:</p>
+<p>Bootstrap variance runs sequentially by default. If the optional
+future.apply package is installed, it can use the user’s future plan for
+parallel execution. You can control this via
+<code>options(nmar.bootstrap_apply = &quot;auto&quot;|&quot;base&quot;|&quot;future&quot;)</code>.</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
 <span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>engine <span class="ot">&lt;-</span> <span class="fu">el_engine</span>(</span>
 <span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>  <span class="at">auxiliary_means =</span> <span class="fu">c</span>(<span class="at">X =</span> <span class="dv">0</span>),</span>
@@ -531,39 +530,41 @@ installed:</p>
 <span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a>  <span class="at">data =</span> dat</span>
 <span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a>)</span>
 <span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a><span class="fu">se</span>(fit_boot)</span>
-<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a><span class="co">#&gt; [1] 0.2817672</span></span>
+<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a><span class="co">#&gt; [1] 0.2761284</span></span>
 <span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a><span class="fu">confint</span>(fit_boot)</span>
 <span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a><span class="co">#&gt;           2.5 %   97.5 %</span></span>
-<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a><span class="co">#&gt; Y_miss 1.326407 2.430914</span></span></code></pre></div>
+<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a><span class="co">#&gt; Y_miss 1.337458 2.419862</span></span></code></pre></div>
 </div>
-<div id="respondents-only-data-n_total" class="section level1">
-<h1>Respondents-only data (n_total)</h1>
+<div id="respondents-only-data" class="section level1">
+<h1>Respondents-only data</h1>
 <p>If you pass respondents-only data (the outcome contains no NA),
 provide the total sample size via <code>n_total</code> in the engine so
 the estimator can recover the population response rate:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">124</span>)</span>
 <span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>N <span class="ot">&lt;-</span> <span class="dv">300</span></span>
-<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(N); eps <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(N); Y <span class="ot">&lt;-</span> <span class="fl">1.5</span> <span class="sc">+</span> <span class="fl">0.4</span> <span class="sc">*</span> X <span class="sc">+</span> eps</span>
-<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">plogis</span>(<span class="sc">-</span><span class="fl">0.5</span> <span class="sc">+</span> <span class="fl">0.4</span> <span class="sc">*</span> <span class="fu">scale</span>(Y)[, <span class="dv">1</span>])</span>
-<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>R <span class="ot">&lt;-</span> <span class="fu">runif</span>(N) <span class="sc">&lt;</span> p</span>
-<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a>df_resp <span class="ot">&lt;-</span> <span class="fu">subset</span>(<span class="fu">data.frame</span>(<span class="at">Y_miss =</span> Y, <span class="at">X =</span> X), R <span class="sc">==</span> <span class="dv">1</span>)</span>
-<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a>eng_resp <span class="ot">&lt;-</span> <span class="fu">el_engine</span>(<span class="at">auxiliary_means =</span> <span class="fu">c</span>(<span class="at">X =</span> <span class="dv">0</span>), <span class="at">variance_method =</span> <span class="st">&quot;none&quot;</span>, <span class="at">n_total =</span> N)</span>
-<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a>fit_resp <span class="ot">&lt;-</span> <span class="fu">nmar</span>(Y_miss <span class="sc">~</span> X, <span class="at">data =</span> df_resp, <span class="at">engine =</span> eng_resp)</span>
-<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="fu">summary</span>(fit_resp)</span>
-<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="co">#&gt; NMAR Model Summary</span></span>
-<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="co">#&gt; =================</span></span>
-<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="co">#&gt; Y_miss mean: 1.509469</span></span>
-<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a><span class="co">#&gt; Converged: TRUE </span></span>
-<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a><span class="co">#&gt; Variance method: none </span></span>
-<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a><span class="co">#&gt; Variance notes: Variance skipped (variance_method=&#39;none&#39;) </span></span>
-<span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a><span class="co">#&gt; Total units: 300 </span></span>
-<span id="cb7-17"><a href="#cb7-17" tabindex="-1"></a><span class="co">#&gt; Respondents: 102 </span></span>
-<span id="cb7-18"><a href="#cb7-18" tabindex="-1"></a><span class="co">#&gt; Call: nmar(Y_miss ~ X, data = &lt;data.frame: N=300&gt;, engine = empirical_likelihood)</span></span>
-<span id="cb7-19"><a href="#cb7-19" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb7-20"><a href="#cb7-20" tabindex="-1"></a><span class="co">#&gt; Missingness-model coefficients:</span></span>
-<span id="cb7-21"><a href="#cb7-21" tabindex="-1"></a><span class="co">#&gt;              Estimate</span></span>
-<span id="cb7-22"><a href="#cb7-22" tabindex="-1"></a><span class="co">#&gt; (Intercept) -0.886331</span></span>
-<span id="cb7-23"><a href="#cb7-23" tabindex="-1"></a><span class="co">#&gt; Y_miss       0.145580</span></span></code></pre></div>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(N)</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>eps <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(N)</span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>Y <span class="ot">&lt;-</span> <span class="fl">1.5</span> <span class="sc">+</span> <span class="fl">0.4</span> <span class="sc">*</span> X <span class="sc">+</span> eps</span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">plogis</span>(<span class="sc">-</span><span class="fl">0.5</span> <span class="sc">+</span> <span class="fl">0.4</span> <span class="sc">*</span> <span class="fu">scale</span>(Y)[, <span class="dv">1</span>])</span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a>R <span class="ot">&lt;-</span> <span class="fu">runif</span>(N) <span class="sc">&lt;</span> p</span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a>df_resp <span class="ot">&lt;-</span> <span class="fu">subset</span>(<span class="fu">data.frame</span>(<span class="at">Y_miss =</span> Y, <span class="at">X =</span> X), R <span class="sc">==</span> <span class="dv">1</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a>eng_resp <span class="ot">&lt;-</span> <span class="fu">el_engine</span>(<span class="at">auxiliary_means =</span> <span class="fu">c</span>(<span class="at">X =</span> <span class="dv">0</span>), <span class="at">variance_method =</span> <span class="st">&quot;none&quot;</span>, <span class="at">n_total =</span> N)</span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a>fit_resp <span class="ot">&lt;-</span> <span class="fu">nmar</span>(Y_miss <span class="sc">~</span> X, <span class="at">data =</span> df_resp, <span class="at">engine =</span> eng_resp)</span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="fu">summary</span>(fit_resp)</span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="co">#&gt; NMAR Model Summary</span></span>
+<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a><span class="co">#&gt; =================</span></span>
+<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a><span class="co">#&gt; Y_miss mean: 1.509469</span></span>
+<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a><span class="co">#&gt; Converged: TRUE </span></span>
+<span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a><span class="co">#&gt; Variance method: none </span></span>
+<span id="cb7-17"><a href="#cb7-17" tabindex="-1"></a><span class="co">#&gt; Variance notes: Variance skipped (variance_method=&#39;none&#39;) </span></span>
+<span id="cb7-18"><a href="#cb7-18" tabindex="-1"></a><span class="co">#&gt; Total units: 300 </span></span>
+<span id="cb7-19"><a href="#cb7-19" tabindex="-1"></a><span class="co">#&gt; Respondents: 102 </span></span>
+<span id="cb7-20"><a href="#cb7-20" tabindex="-1"></a><span class="co">#&gt; Call: nmar(Y_miss ~ X, data = &lt;data.frame: N=300&gt;, engine = empirical_likelihood)</span></span>
+<span id="cb7-21"><a href="#cb7-21" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb7-22"><a href="#cb7-22" tabindex="-1"></a><span class="co">#&gt; Missingness-model coefficients:</span></span>
+<span id="cb7-23"><a href="#cb7-23" tabindex="-1"></a><span class="co">#&gt;              Estimate</span></span>
+<span id="cb7-24"><a href="#cb7-24" tabindex="-1"></a><span class="co">#&gt; (Intercept) -0.886331</span></span>
+<span id="cb7-25"><a href="#cb7-25" tabindex="-1"></a><span class="co">#&gt; Y_miss       0.145580</span></span></code></pre></div>
 </div>
 <div id="response-only-predictors" class="section level1">
 <h1>Response-only predictors</h1>
@@ -607,7 +608,7 @@ are not constrained as auxiliaries) by placing them to the right of
 <ul>
 <li>Names of <code>auxiliary_means</code> must match the
 <code>model.matrix</code> columns generated by the outcome RHS (for
-numeric variables this typically equals the variable names; for factors
+numeric variables this typically equals the variable names. For factors
 it corresponds to the indicator columns).</li>
 <li>When <code>standardize = TRUE</code>, the engine automatically
 transforms <code>auxiliary_means</code> to the standardized scale
@@ -616,8 +617,8 @@ internally and reports coefficients on the original scale.</li>
 need auxiliary means.</li>
 </ul>
 </div>
-<div id="survey-design-example-optional" class="section level1">
-<h1>Survey design example (optional)</h1>
+<div id="survey-design-example" class="section level1">
+<h1>Survey design example</h1>
 <p>The estimator supports complex surveys via
 <code>survey::svydesign()</code>. This chunk runs only if the
 <code>survey</code> package is available. If the survey weights were
@@ -635,8 +636,8 @@ so that population-scale EL weights are on the intended scale.</p>
 <span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a>apiclus1<span class="sc">$</span>api00_miss[miss] <span class="ot">&lt;-</span> <span class="cn">NA_real_</span></span>
 <span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a></span>
 <span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a>dclus1 <span class="ot">&lt;-</span> <span class="fu">svydesign</span>(<span class="at">id =</span> <span class="sc">~</span>dnum, <span class="at">weights =</span> <span class="sc">~</span>pw, <span class="at">data =</span> apiclus1, <span class="at">fpc =</span> <span class="sc">~</span>fpc)</span>
-<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a><span class="co"># Let the engine infer auxiliary means from the full design (design-weighted).</span></span>
-<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a><span class="co"># Alternatively, you can supply known population means via auxiliary_means.</span></span>
+<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a><span class="co"># The engine can infer design-weighted auxiliary means from the full design, </span></span>
+<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a><span class="co"># or you can supply known population means via auxiliary_means.</span></span>
 <span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a>engine <span class="ot">&lt;-</span> <span class="fu">el_engine</span>(<span class="at">auxiliary_means =</span> <span class="cn">NULL</span>, <span class="at">variance_method =</span> <span class="st">&quot;none&quot;</span>, <span class="at">standardize =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a></span>
 <span id="cb9-16"><a href="#cb9-16" tabindex="-1"></a>fit_svy <span class="ot">&lt;-</span> <span class="fu">nmar</span>(</span>
@@ -665,7 +666,7 @@ so that population-scale EL weights are on the intended scale.</p>
 <h1>Practical guidance</h1>
 <ul>
 <li>Trimming: Use a finite <code>trim_cap</code> to improve robustness
-when large weights occur; prefer bootstrap variance when trimming.</li>
+when large weights occur.</li>
 <li>Solver control: set
 <code>control = list(xtol = 1e-10, ftol = 1e-10, maxit = 200)</code> for
 tighter tolerances if needed. Globalization details are managed
@@ -677,24 +678,21 @@ means.</li>
 condition number, max equation residuals, trimming fraction) to assess
 numerical health and identification strength.</li>
 <li>Response-only predictors: Variables to the right of <code>|</code>
-do not need to appear on the RHS of the outcome formula; they enter only
+do not need to appear on the RHS of the outcome formula. They enter only
 the response model. Auxiliary means must be supplied only for variables
 on the outcome RHS.</li>
 <li>Inconsistent auxiliaries: If provided auxiliary means are grossly
 inconsistent with the respondent support, the engine will issue a
 warning via auxiliary inconsistency diagnostics and the solver may fail
 or yield highly concentrated weights. Consider revisiting the
-constraints, relaxing them, or using <code>trim_cap</code> and bootstrap
-variance.</li>
+constraints, relaxing them, or using <code>trim_cap</code>.</li>
 </ul>
 <p>Troubleshooting:</p>
 <ul>
-<li>Extreme weights: set a finite <code>trim_cap</code>; prefer
-<code>variance_method = &quot;bootstrap&quot;</code> for SE.</li>
+<li>Extreme weights: You can set a finite <code>trim_cap</code>.</li>
 <li>Ill-conditioned Jacobian (large
-<code>fit$diagnostics$jacobian_condition_number</code>): prefer
-<code>variance_method = &quot;bootstrap&quot;</code>. You may also tighten solver
-tolerances via
+<code>fit$diagnostics$jacobian_condition_number</code>): You may tighten
+solver tolerances via
 <code>control = list(xtol=..., ftol=..., maxit=...)</code>.</li>
 <li>Convergence issues: check
 <code>fit$diagnostics$max_equation_residual</code>, rescale predictors
@@ -724,20 +722,8 @@ surveys. Statistica Sinica, 9, 385-406.</li>
 <li>Wu, C. (2005). Algorithms and R codes for the pseudo empirical
 likelihood method in survey sampling. Survey Methodology, 31(2),
 239-243.</li>
-</ul>
-</div>
-<div id="families-and-numerical-stability" class="section level1">
-<h1>Families and numerical stability</h1>
-<ul>
-<li>Family: <code>el_engine(family = &quot;logit&quot;)</code> (default) or
-<code>family = &quot;probit&quot;</code>.</li>
-<li>Probit stability: the response-model score is evaluated as the Mills
-ratio <span class="math inline">\(\phi(\eta)/\Phi(\eta)\)</span> in the
-log domain for numerical stability; the logit score simplifies to <span class="math inline">\(1-\mathrm{plogis}(\eta)\)</span>. We also cap the
-linear predictor and clip probabilities used in ratios.</li>
-<li>Theory mapping: see the companion article “Empirical Likelihood
-Theory for NMAR” for equations, Jacobian blocks, and variance
-details.</li>
+<li>For implementation details, see the companion article “Empirical
+Likelihood Theory for NMAR”.</li>
 </ul>
 <div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span>
 <span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a><span class="co">#&gt; R version 4.5.2 (2025-10-31)</span></span>
@@ -762,21 +748,18 @@ details.</li>
 <span id="cb11-21"><a href="#cb11-21" tabindex="-1"></a><span class="co">#&gt; [8] base     </span></span>
 <span id="cb11-22"><a href="#cb11-22" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb11-23"><a href="#cb11-23" tabindex="-1"></a><span class="co">#&gt; other attached packages:</span></span>
-<span id="cb11-24"><a href="#cb11-24" tabindex="-1"></a><span class="co">#&gt; [1] survey_4.4-8   survival_3.8-3 Matrix_1.7-4   future_1.68.0  NMAR_0.1.1    </span></span>
+<span id="cb11-24"><a href="#cb11-24" tabindex="-1"></a><span class="co">#&gt; [1] survey_4.4-8   survival_3.8-3 Matrix_1.7-4   NMAR_0.1.2    </span></span>
 <span id="cb11-25"><a href="#cb11-25" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb11-26"><a href="#cb11-26" tabindex="-1"></a><span class="co">#&gt; loaded via a namespace (and not attached):</span></span>
-<span id="cb11-27"><a href="#cb11-27" tabindex="-1"></a><span class="co">#&gt;  [1] progressr_0.18.0    cli_3.6.5           knitr_1.51         </span></span>
-<span id="cb11-28"><a href="#cb11-28" tabindex="-1"></a><span class="co">#&gt;  [4] rlang_1.1.7         xfun_0.55           Formula_1.2-5      </span></span>
-<span id="cb11-29"><a href="#cb11-29" tabindex="-1"></a><span class="co">#&gt;  [7] DBI_1.2.3           mitools_2.4         otel_0.2.0         </span></span>
-<span id="cb11-30"><a href="#cb11-30" tabindex="-1"></a><span class="co">#&gt; [10] generics_0.1.4      jsonlite_2.0.0      future.apply_1.20.1</span></span>
-<span id="cb11-31"><a href="#cb11-31" tabindex="-1"></a><span class="co">#&gt; [13] listenv_0.10.0      htmltools_0.5.9     sass_0.4.10        </span></span>
-<span id="cb11-32"><a href="#cb11-32" tabindex="-1"></a><span class="co">#&gt; [16] nleqslv_3.3.5       rmarkdown_2.30      evaluate_1.0.5     </span></span>
-<span id="cb11-33"><a href="#cb11-33" tabindex="-1"></a><span class="co">#&gt; [19] jquerylib_0.1.4     fastmap_1.2.0       yaml_2.3.12        </span></span>
-<span id="cb11-34"><a href="#cb11-34" tabindex="-1"></a><span class="co">#&gt; [22] lifecycle_1.0.5     compiler_4.5.2      codetools_0.2-20   </span></span>
-<span id="cb11-35"><a href="#cb11-35" tabindex="-1"></a><span class="co">#&gt; [25] Rcpp_1.1.1          lattice_0.22-7      digest_0.6.39      </span></span>
-<span id="cb11-36"><a href="#cb11-36" tabindex="-1"></a><span class="co">#&gt; [28] R6_2.6.1            splines_4.5.2       parallelly_1.46.1  </span></span>
-<span id="cb11-37"><a href="#cb11-37" tabindex="-1"></a><span class="co">#&gt; [31] parallel_4.5.2      bslib_0.9.0         tools_4.5.2        </span></span>
-<span id="cb11-38"><a href="#cb11-38" tabindex="-1"></a><span class="co">#&gt; [34] globals_0.18.0      cachem_1.1.0</span></span></code></pre></div>
+<span id="cb11-27"><a href="#cb11-27" tabindex="-1"></a><span class="co">#&gt;  [1] cli_3.6.5         knitr_1.51        progressr_0.18.0  rlang_1.1.7      </span></span>
+<span id="cb11-28"><a href="#cb11-28" tabindex="-1"></a><span class="co">#&gt;  [5] xfun_0.56         Formula_1.2-5     DBI_1.2.3         mitools_2.4      </span></span>
+<span id="cb11-29"><a href="#cb11-29" tabindex="-1"></a><span class="co">#&gt;  [9] otel_0.2.0        generics_0.1.4    jsonlite_2.0.0    listenv_0.10.0   </span></span>
+<span id="cb11-30"><a href="#cb11-30" tabindex="-1"></a><span class="co">#&gt; [13] htmltools_0.5.9   sass_0.4.10       nleqslv_3.3.5     rmarkdown_2.30   </span></span>
+<span id="cb11-31"><a href="#cb11-31" tabindex="-1"></a><span class="co">#&gt; [17] evaluate_1.0.5    jquerylib_0.1.4   fastmap_1.2.0     yaml_2.3.12      </span></span>
+<span id="cb11-32"><a href="#cb11-32" tabindex="-1"></a><span class="co">#&gt; [21] lifecycle_1.0.5   compiler_4.5.2    codetools_0.2-20  Rcpp_1.1.1       </span></span>
+<span id="cb11-33"><a href="#cb11-33" tabindex="-1"></a><span class="co">#&gt; [25] future_1.69.0     lattice_0.22-7    digest_0.6.39     R6_2.6.1         </span></span>
+<span id="cb11-34"><a href="#cb11-34" tabindex="-1"></a><span class="co">#&gt; [29] splines_4.5.2     parallelly_1.46.1 parallel_4.5.2    bslib_0.10.0     </span></span>
+<span id="cb11-35"><a href="#cb11-35" tabindex="-1"></a><span class="co">#&gt; [33] tools_4.5.2       globals_0.19.0    cachem_1.1.0</span></span></code></pre></div>
 </div>
 
 

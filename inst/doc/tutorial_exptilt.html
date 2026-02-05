@@ -417,7 +417,7 @@ model</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">print</span>(res)</span>
 <span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="co">#&gt; NMAR Result (Exponential tilting)</span></span>
 <span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="co">#&gt; -------------------------------</span></span>
-<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="co">#&gt; y mean: -1.003197 (0.039987)</span></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="co">#&gt; y mean: -1.003197 (0.077755)</span></span>
 <span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co">#&gt; Converged: TRUE </span></span>
 <span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt; Variance method: bootstrap </span></span>
 <span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co">#&gt; Estimator: exponential_tilting </span></span>
@@ -439,7 +439,7 @@ synthetic generation) demonstrates the bias correction.</p>
 <span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a></span>
 <span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&#39;Estimated (NMAR) Mean:&#39;</span>, <span class="fu">sprintf</span>(<span class="st">&#39;%.4f&#39;</span>, est_mean),</span>
 <span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a>    <span class="st">&#39; (SE:&#39;</span>, <span class="fu">sprintf</span>(<span class="st">&#39;%.4f&#39;</span>, se), <span class="st">&#39;)</span><span class="sc">\n</span><span class="st">&#39;</span>)</span>
-<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt; Estimated (NMAR) Mean: -1.0032  (SE: 0.0400 )</span></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt; Estimated (NMAR) Mean: -1.0032  (SE: 0.0778 )</span></span>
 <span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&#39;True Y Mean:          &#39;</span>, <span class="fu">sprintf</span>(<span class="st">&#39;%.4f&#39;</span>, y_true_mean), <span class="st">&#39;</span><span class="sc">\n</span><span class="st">&#39;</span>)</span>
 <span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="co">#&gt; True Y Mean:           -1.0105</span></span>
 <span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&#39;Naive (MCAR) Mean:     &#39;</span>, <span class="fu">sprintf</span>(<span class="st">&#39;%.4f&#39;</span>, <span class="fu">mean</span>(riddles_case1<span class="sc">$</span>y, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)), <span class="st">&#39;</span><span class="sc">\n</span><span class="st">&#39;</span>)</span>
@@ -501,8 +501,8 @@ population-level inference</p>
 <span id="cb8-46"><a href="#cb8-46" tabindex="-1"></a><span class="co">#&gt; [INFO]   Number of parameters:    2 </span></span>
 <span id="cb8-47"><a href="#cb8-47" tabindex="-1"></a><span class="co">#&gt; [DETAIL-3]  </span></span>
 <span id="cb8-48"><a href="#cb8-48" tabindex="-1"></a><span class="co">#&gt; [INFO]   Initial values: </span></span>
-<span id="cb8-49"><a href="#cb8-49" tabindex="-1"></a><span class="co">#&gt; [INFO]     (Intercept)               =  0.0481  [response model intercept] </span></span>
-<span id="cb8-50"><a href="#cb8-50" tabindex="-1"></a><span class="co">#&gt; [INFO]     y                         =  0.0928  [outcome effect on response] </span></span>
+<span id="cb8-49"><a href="#cb8-49" tabindex="-1"></a><span class="co">#&gt; [INFO]     (Intercept)               = -0.0496  [response model intercept] </span></span>
+<span id="cb8-50"><a href="#cb8-50" tabindex="-1"></a><span class="co">#&gt; [INFO]     y                         =  0.0673  [outcome effect on response] </span></span>
 <span id="cb8-51"><a href="#cb8-51" tabindex="-1"></a><span class="co">#&gt; [INFO]  </span></span>
 <span id="cb8-52"><a href="#cb8-52" tabindex="-1"></a><span class="co">#&gt; [INFO] -- CONDITIONAL DENSITY ESTIMATION -- </span></span>
 <span id="cb8-53"><a href="#cb8-53" tabindex="-1"></a><span class="co">#&gt; [INFO]   Selected distribution:   normal </span></span>
@@ -542,28 +542,28 @@ population-level inference</p>
 <span id="cb8-87"><a href="#cb8-87" tabindex="-1"></a><span class="co">#&gt; [INFO]   Termination code:         1 </span></span>
 <span id="cb8-88"><a href="#cb8-88" tabindex="-1"></a><span class="co">#&gt; [INFO]   Max |score|:              0.000000 </span></span>
 <span id="cb8-89"><a href="#cb8-89" tabindex="-1"></a><span class="co">#&gt; [INFO]   Final parameter estimates (scaled): </span></span>
-<span id="cb8-90"><a href="#cb8-90" tabindex="-1"></a><span class="co">#&gt; [INFO]     (Intercept)          =  0.865942  [response intercept] </span></span>
-<span id="cb8-91"><a href="#cb8-91" tabindex="-1"></a><span class="co">#&gt; [INFO]     y                    = -0.159226  [outcome -&gt; response] </span></span>
+<span id="cb8-90"><a href="#cb8-90" tabindex="-1"></a><span class="co">#&gt; [INFO]     (Intercept)          =  0.853226  [response intercept] </span></span>
+<span id="cb8-91"><a href="#cb8-91" tabindex="-1"></a><span class="co">#&gt; [INFO]     y                    = -0.179754  [outcome -&gt; response] </span></span>
 <span id="cb8-92"><a href="#cb8-92" tabindex="-1"></a><span class="co">#&gt; [INFO]  </span></span>
 <span id="cb8-93"><a href="#cb8-93" tabindex="-1"></a><span class="co">#&gt; [INFO] -- VARIANCE ESTIMATION (Bootstrap) -- </span></span>
 <span id="cb8-94"><a href="#cb8-94" tabindex="-1"></a><span class="co">#&gt; [INFO]   Bootstrap replications:   5 </span></span>
 <span id="cb8-95"><a href="#cb8-95" tabindex="-1"></a><span class="co">#&gt; [INFO]   OK Bootstrap complete </span></span>
-<span id="cb8-96"><a href="#cb8-96" tabindex="-1"></a><span class="co">#&gt; [INFO]   Standard error:           0.054672 </span></span>
+<span id="cb8-96"><a href="#cb8-96" tabindex="-1"></a><span class="co">#&gt; [INFO]   Standard error:           0.072753 </span></span>
 <span id="cb8-97"><a href="#cb8-97" tabindex="-1"></a><span class="co">#&gt; [INFO]  </span></span>
 <span id="cb8-98"><a href="#cb8-98" tabindex="-1"></a><span class="co">#&gt; [RESULT] ============================================================ </span></span>
 <span id="cb8-99"><a href="#cb8-99" tabindex="-1"></a><span class="co">#&gt; [RESULT]   ESTIMATION COMPLETE </span></span>
 <span id="cb8-100"><a href="#cb8-100" tabindex="-1"></a><span class="co">#&gt; [RESULT] ============================================================ </span></span>
-<span id="cb8-101"><a href="#cb8-101" tabindex="-1"></a><span class="co">#&gt; [RESULT]   Mean estimate:            -1.004793 </span></span>
-<span id="cb8-102"><a href="#cb8-102" tabindex="-1"></a><span class="co">#&gt; [RESULT]   Standard error:           0.054672 </span></span>
-<span id="cb8-103"><a href="#cb8-103" tabindex="-1"></a><span class="co">#&gt; [RESULT]   95% CI:                   [-1.111949, -0.897637] </span></span>
+<span id="cb8-101"><a href="#cb8-101" tabindex="-1"></a><span class="co">#&gt; [RESULT]   Mean estimate:            -0.998354 </span></span>
+<span id="cb8-102"><a href="#cb8-102" tabindex="-1"></a><span class="co">#&gt; [RESULT]   Standard error:           0.072753 </span></span>
+<span id="cb8-103"><a href="#cb8-103" tabindex="-1"></a><span class="co">#&gt; [RESULT]   95% CI:                   [-1.140950, -0.855758] </span></span>
 <span id="cb8-104"><a href="#cb8-104" tabindex="-1"></a><span class="co">#&gt; [INFO]  </span></span>
 <span id="cb8-105"><a href="#cb8-105" tabindex="-1"></a><span class="co">#&gt; [INFO]   Response model coefficients: </span></span>
-<span id="cb8-106"><a href="#cb8-106" tabindex="-1"></a><span class="co">#&gt; [INFO]     (Intercept)         :  0.865942  (Intercept) </span></span>
-<span id="cb8-107"><a href="#cb8-107" tabindex="-1"></a><span class="co">#&gt; [INFO]     y                   : -0.159226  (Effect of y on response prob.) </span></span>
+<span id="cb8-106"><a href="#cb8-106" tabindex="-1"></a><span class="co">#&gt; [INFO]     (Intercept)         :  0.853226  (Intercept) </span></span>
+<span id="cb8-107"><a href="#cb8-107" tabindex="-1"></a><span class="co">#&gt; [INFO]     y                   : -0.179754  (Effect of y on response prob.) </span></span>
 <span id="cb8-108"><a href="#cb8-108" tabindex="-1"></a><span class="co">#&gt; [RESULT] ============================================================ </span></span>
 <span id="cb8-109"><a href="#cb8-109" tabindex="-1"></a><span class="co">#&gt; NMAR Result (Exponential tilting)</span></span>
 <span id="cb8-110"><a href="#cb8-110" tabindex="-1"></a><span class="co">#&gt; -------------------------------</span></span>
-<span id="cb8-111"><a href="#cb8-111" tabindex="-1"></a><span class="co">#&gt; y mean: -1.004793 (0.054672)</span></span>
+<span id="cb8-111"><a href="#cb8-111" tabindex="-1"></a><span class="co">#&gt; y mean: -0.998354 (0.072753)</span></span>
 <span id="cb8-112"><a href="#cb8-112" tabindex="-1"></a><span class="co">#&gt; Converged: TRUE </span></span>
 <span id="cb8-113"><a href="#cb8-113" tabindex="-1"></a><span class="co">#&gt; Variance method: bootstrap </span></span>
 <span id="cb8-114"><a href="#cb8-114" tabindex="-1"></a><span class="co">#&gt; Estimator: exponential_tilting </span></span>

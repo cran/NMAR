@@ -24,7 +24,7 @@ dat$Y_miss[!R] <- NA_real_
 
 ## -----------------------------------------------------------------------------
 engine <- el_engine(auxiliary_means = c(X = 0), variance_method = "none", standardize = TRUE)
-# Fit EL estimator (no variance for speed in vignette)
+# Fit EL estimator
 fit <- nmar(
   formula = Y_miss ~ X,
   data = dat,
@@ -32,7 +32,6 @@ fit <- nmar(
 )
 
 summary(fit)
-# For confidence intervals, use bootstrap variance (see example below).
 
 ## -----------------------------------------------------------------------------
 engine <- el_engine(auxiliary_means = c(X = 0), family = "probit", variance_method = "none", standardize = TRUE)
@@ -60,7 +59,7 @@ fit$diagnostics[c(
   "fraction_small_denominators"
 )]
 
-## ----eval = requireNamespace("future.apply", quietly = TRUE)------------------
+## -----------------------------------------------------------------------------
 set.seed(123)
 engine <- el_engine(
   auxiliary_means = c(X = 0),
@@ -79,7 +78,9 @@ confint(fit_boot)
 ## -----------------------------------------------------------------------------
 set.seed(124)
 N <- 300
-X <- rnorm(N); eps <- rnorm(N); Y <- 1.5 + 0.4 * X + eps
+X <- rnorm(N)
+eps <- rnorm(N)
+Y <- 1.5 + 0.4 * X + eps
 p <- plogis(-0.5 + 0.4 * scale(Y)[, 1])
 R <- runif(N) < p
 df_resp <- subset(data.frame(Y_miss = Y, X = X), R == 1)
@@ -119,8 +120,8 @@ miss <- runif(nrow(apiclus1)) > prob
 apiclus1$api00_miss[miss] <- NA_real_
 
 dclus1 <- svydesign(id = ~dnum, weights = ~pw, data = apiclus1, fpc = ~fpc)
-# Let the engine infer auxiliary means from the full design (design-weighted).
-# Alternatively, you can supply known population means via auxiliary_means.
+# The engine can infer design-weighted auxiliary means from the full design, 
+# or you can supply known population means via auxiliary_means.
 engine <- el_engine(auxiliary_means = NULL, variance_method = "none", standardize = TRUE)
 
 fit_svy <- nmar(
